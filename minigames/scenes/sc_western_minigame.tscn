@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://cmg36yf5vjx4h"]
+
+[ext_resource type="Script" uid="uid://du3cpm68grf0s" path="res://scripts/c_western_minigame.gd" id="1_olgbi"]
+[ext_resource type="FontFile" uid="uid://b3yafsh2p5vx" path="res://resources/others/f_rubik_medium.ttf" id="2_c05wb"]
+[ext_resource type="Texture2D" uid="uid://1drbeacvsxp0" path="res://resources/images/sp_western_enemy.png" id="2_ypu28"]
+[ext_resource type="Texture2D" uid="uid://crfoo1v6pfpqx" path="res://resources/images/sp_revolver.png" id="3_2ogt1"]
+
+[sub_resource type="Animation" id="Animation_2ogt1"]
+resource_name = "dodge_anim"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemySprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(960, 500), Vector2(1200, 500), Vector2(1200, 500), Vector2(960, 500)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EnemySprite:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 6.2831855, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_lssln"]
+resource_name = "shoot_anim"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RevolverSprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lssln"]
+_data = {
+&"dodge_anim": SubResource("Animation_2ogt1"),
+&"shoot_anim": SubResource("Animation_lssln")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_olgbi"]
+font = ExtResource("2_c05wb")
+font_size = 64
+font_color = Color(0.61960787, 0.98039216, 0.49411765, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c05wb"]
+font = ExtResource("2_c05wb")
+font_size = 256
+
+[sub_resource type="LabelSettings" id="LabelSettings_lssln"]
+font = ExtResource("2_c05wb")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ogt1"]
+font = ExtResource("2_c05wb")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_e5o1d"]
+font = ExtResource("2_c05wb")
+font_size = 32
+
+[node name="WesternMinigame" type="Node2D" unique_id=889015621]
+script = ExtResource("1_olgbi")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=384190677]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.31274945, 0.72571456, 0.71879035, 1)
+
+[node name="TestAnim" type="Node2D" parent="." unique_id=127301321]
+
+[node name="EnemySprite" type="Sprite2D" parent="TestAnim" unique_id=509005797]
+texture_filter = 1
+position = Vector2(960, 500)
+scale = Vector2(20, 20)
+texture = ExtResource("2_ypu28")
+hframes = 5
+
+[node name="RevolverSprite" type="Sprite2D" parent="TestAnim" unique_id=1227615401]
+visible = false
+texture_filter = 1
+position = Vector2(1138.9999, 665.99994)
+scale = Vector2(20, 20)
+texture = ExtResource("3_2ogt1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TestAnim" unique_id=1051108618]
+libraries/ = SubResource("AnimationLibrary_lssln")
+
+[node name="ChooseTimer" type="Timer" parent="." unique_id=1027160826]
+one_shot = true
+
+[node name="ActionTimer" type="Timer" parent="." unique_id=1735174674]
+one_shot = true
+
+[node name="UI" type="Control" parent="." unique_id=1248673516]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Buttons" type="HBoxContainer" parent="UI" unique_id=1967771379]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -960.0
+offset_top = -200.0
+offset_right = 960.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="ShootButton" type="Button" parent="UI/Buttons" unique_id=1070786647]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+text = "Shoot"
+
+[node name="ReloadButton" type="Button" parent="UI/Buttons" unique_id=85851567]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+text = "Reload"
+
+[node name="DodgeButton" type="Button" parent="UI/Buttons" unique_id=340034238]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+text = "Dodge"
+
+[node name="MockButton" type="Button" parent="UI/Buttons" unique_id=1301771356]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+text = "Mock"
+
+[node name="StateLabel" type="Label" parent="UI" unique_id=369377429]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -281.5
+offset_top = 16.0
+offset_right = 281.5
+offset_bottom = 92.0
+grow_horizontal = 2
+text = "Your state: DODGE"
+label_settings = SubResource("LabelSettings_olgbi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="UI" unique_id=206406507]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = -76.0
+offset_right = 257.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_c05wb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=958151682]
+layout_mode = 0
+offset_right = 161.0
+offset_bottom = 38.0
+text = "Irgendwas"
+label_settings = SubResource("LabelSettings_lssln")
+
+[node name="Label" type="Label" parent="UI" unique_id=1851814808]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 40.0
+offset_bottom = 102.0
+label_settings = SubResource("LabelSettings_2ogt1")
+
+[node name="Label2" type="Label" parent="UI" unique_id=659920169]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 40.0
+offset_bottom = 151.0
+label_settings = SubResource("LabelSettings_e5o1d")
+
+[connection signal="timeout" from="ChooseTimer" to="." method="_on_choose_timer_timeout"]
+[connection signal="timeout" from="ActionTimer" to="." method="_on_action_timer_timeout"]
+[connection signal="pressed" from="UI/Buttons/ShootButton" to="." method="_on_shoot_button_pressed"]
+[connection signal="pressed" from="UI/Buttons/ReloadButton" to="." method="_on_reload_button_pressed"]
+[connection signal="pressed" from="UI/Buttons/DodgeButton" to="." method="_on_dodge_button_pressed"]
+[connection signal="pressed" from="UI/Buttons/MockButton" to="." method="_on_mock_button_pressed"]

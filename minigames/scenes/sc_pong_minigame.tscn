@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://lwnsmv36x5kf"]
+
+[ext_resource type="Script" uid="uid://djs65qqxew2l7" path="res://scripts/c_pong_minigame.gd" id="1_gwh40"]
+[ext_resource type="PackedScene" uid="uid://yljgijxy4wcu" path="res://scenes/sc_pong_ball.tscn" id="2_82xoc"]
+[ext_resource type="FontFile" uid="uid://b3yafsh2p5vx" path="res://resources/others/f_rubik_medium.ttf" id="2_b47xv"]
+[ext_resource type="AudioStream" uid="uid://daalde1ah646s" path="res://sounds/sfx/so_ball_hit.wav" id="2_wlvcq"]
+[ext_resource type="AudioStream" uid="uid://x4dpv17yalq0" path="res://sounds/sfx/so_win.wav" id="3_l0kac"]
+[ext_resource type="AudioStream" uid="uid://ciov2yde0cnxi" path="res://sounds/sfx/so_lost.wav" id="4_45pjn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rmpw"]
+size = Vector2(32, 256)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8dy7s"]
+font = ExtResource("2_b47xv")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_b47xv"]
+font = ExtResource("2_b47xv")
+font_size = 128
+font_color = Color(0.99999994, 0.8260565, 0.40691563, 1)
+
+[node name="PongMinigame" type="Node2D" unique_id=1084689110]
+script = ExtResource("1_gwh40")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1944388453]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.041511714, 0.13582799, 0.17899227, 1)
+
+[node name="PongBall" parent="." unique_id=1073752984 instance=ExtResource("2_82xoc")]
+position = Vector2(960, 540)
+
+[node name="Player" type="Area2D" parent="." unique_id=1361469265]
+position = Vector2(1888, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1139754297]
+shape = SubResource("RectangleShape2D_6rmpw")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=710639668]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -128.0
+offset_right = 16.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.38465717, 0.8343863, 0.8455152, 1)
+
+[node name="Enemy" type="Area2D" parent="." unique_id=1721550742]
+position = Vector2(32, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=1079849940]
+shape = SubResource("RectangleShape2D_6rmpw")
+
+[node name="ColorRect" type="ColorRect" parent="Enemy" unique_id=1059725351]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -128.0
+offset_right = 16.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.61900187, 0.77228516, 1)
+
+[node name="SurviveTimer" type="Timer" parent="." unique_id=1084855075]
+wait_time = 20.0
+one_shot = true
+
+[node name="SpeedUpTimer" type="Timer" parent="." unique_id=2070486894]
+one_shot = true
+
+[node name="BallHitSound" type="AudioStreamPlayer" parent="." unique_id=2088646677]
+stream = ExtResource("2_wlvcq")
+bus = &"SFX"
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=1937395251]
+stream = ExtResource("3_l0kac")
+bus = &"SFX"
+
+[node name="LostSound" type="AudioStreamPlayer" parent="." unique_id=2025500282]
+stream = ExtResource("4_45pjn")
+bus = &"SFX"
+
+[node name="UI" type="Control" parent="." unique_id=184012349]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=1356053972]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -21.0
+offset_top = 16.0
+offset_right = 21.0
+offset_bottom = 92.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_8dy7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=501608923]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_b47xv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="SurviveTimer" to="." method="_on_survive_timer_timeout"]
+[connection signal="timeout" from="SpeedUpTimer" to="." method="_on_speed_up_timer_timeout"]
