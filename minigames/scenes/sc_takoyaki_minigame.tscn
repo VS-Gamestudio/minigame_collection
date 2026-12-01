@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://u74f6ceykjfi"]
+
+[ext_resource type="Script" uid="uid://d1qxt05ltvkms" path="res://scripts/c_takoyaki_minigame.gd" id="1_ylo3f"]
+[ext_resource type="PackedScene" uid="uid://kgibem6bdvjt" path="res://scenes/sc_takoyaki.tscn" id="2_akphf"]
+
+[node name="TakoyakiMinigame" type="Control" unique_id=963075981]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ylo3f")
+
+[node name="Takoyaki" parent="." unique_id=39303931 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 284.0
+offset_right = 768.0
+offset_bottom = 284.0
+
+[node name="Takoyaki2" parent="." unique_id=604678455 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 960.0
+offset_top = 284.0
+offset_right = 960.0
+offset_bottom = 284.0
+
+[node name="Takoyaki3" parent="." unique_id=1720035191 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 284.0
+offset_right = 1152.0
+offset_bottom = 284.0
+
+[node name="Takoyaki4" parent="." unique_id=652662084 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 540.0
+offset_right = 768.0
+offset_bottom = 540.0
+
+[node name="Takoyaki5" parent="." unique_id=1535881233 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 960.0
+offset_top = 540.0
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Takoyaki6" parent="." unique_id=310426709 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 540.0
+offset_right = 1152.0
+offset_bottom = 540.0
+
+[node name="Takoyaki7" parent="." unique_id=828231952 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 796.0
+offset_right = 768.0
+offset_bottom = 796.0
+
+[node name="Takoyaki8" parent="." unique_id=1493585703 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 960.0
+offset_top = 796.0
+offset_right = 960.0
+offset_bottom = 796.0
+
+[node name="Takoyaki9" parent="." unique_id=596336292 instance=ExtResource("2_akphf")]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 796.0
+offset_right = 1152.0
+offset_bottom = 796.0
