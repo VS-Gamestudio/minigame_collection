@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://blc43x2iny5p6"]
+
+[ext_resource type="Script" uid="uid://dabp16tu6c1m3" path="res://scripts/c_main_hub.gd" id="1_6r6jq"]
+
+[node name="MainHub" type="Control" unique_id=2111989533]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6r6jq")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1450537276]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -202.0
+offset_right = 200.0
+offset_bottom = 202.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PongButton" type="Button" parent="GridContainer" unique_id=1483475367]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Start Pong"
+
+[node name="WesternButton" type="Button" parent="GridContainer" unique_id=89801294]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Start Western"
+
+[node name="TakoyakiButton" type="Button" parent="GridContainer" unique_id=703488897]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Start Takoyaki"
+
+[connection signal="pressed" from="GridContainer/PongButton" to="." method="_on_pong_button_pressed"]
+[connection signal="pressed" from="GridContainer/WesternButton" to="." method="_on_western_button_pressed"]
+[connection signal="pressed" from="GridContainer/TakoyakiButton" to="." method="_on_takoyaki_button_pressed"]
