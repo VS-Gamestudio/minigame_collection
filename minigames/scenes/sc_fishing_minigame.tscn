@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://x4ui5xljkoek"]
+
+[ext_resource type="Script" uid="uid://dojsbt1ddsdsq" path="res://scripts/c_fishing_minigame.gd" id="1_britx"]
+[ext_resource type="Texture2D" uid="uid://dxucoyo74sawc" path="res://resources/images/cloud.png" id="2_pdnvr"]
+[ext_resource type="Texture2D" uid="uid://cvu5puwx5vf8t" path="res://resources/images/sp_icon.svg" id="3_2frjk"]
+
+[node name="sc_fishing_minigame" type="Control" unique_id=913796724]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_britx")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=626035901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23480913, 0.37891254, 0.5730019, 1)
+
+[node name="RodSplashesSprite" type="Sprite2D" parent="." unique_id=1513050575]
+texture_filter = 1
+position = Vector2(-100, -100)
+texture = ExtResource("2_pdnvr")
+
+[node name="RodBackground" type="Sprite2D" parent="." unique_id=186193574]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1608, 823.99994)
+scale = Vector2(3, 3)
+texture = ExtResource("3_2frjk")
+
+[node name="RodSprite" type="Sprite2D" parent="." unique_id=260572056]
+texture_filter = 1
+position = Vector2(1608, 823.99994)
+scale = Vector2(0.2, 2)
+texture = ExtResource("3_2frjk")
+
+[node name="RetrieveButton" type="Button" parent="." unique_id=1209125068]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -80.0
+offset_right = 144.0
+offset_bottom = -16.0
+grow_vertical = 0
+text = "Retrieve"
+
+[connection signal="pressed" from="RetrieveButton" to="." method="_on_retrieve_button_pressed"]

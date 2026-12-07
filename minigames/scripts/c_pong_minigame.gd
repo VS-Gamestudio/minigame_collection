@@ -75,7 +75,7 @@ func setBall():
 	ball.velocity.y = BALL_START_SPEED_Y
 
 func checkBallPos():
-	if ball.position.x > 1920:
+	if ball.position.x > 1920 and !gameIsLost:
 		gameIsLost = true
 		statusLabel.text = "You lost :("
 		lostSound.play()

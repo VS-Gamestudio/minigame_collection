@@ -37,5 +37,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Start Western"
 
+[node name="TakoyakiButton" type="Button" parent="GridContainer" unique_id=703488897]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Start Takoyaki"
+
 [connection signal="pressed" from="GridContainer/PongButton" to="." method="_on_pong_button_pressed"]
 [connection signal="pressed" from="GridContainer/WesternButton" to="." method="_on_western_button_pressed"]
+[connection signal="pressed" from="GridContainer/TakoyakiButton" to="." method="_on_takoyaki_button_pressed"]

@@ -1,7 +1,23 @@
 [gd_scene format=3 uid="uid://u74f6ceykjfi"]
 
 [ext_resource type="Script" uid="uid://d1qxt05ltvkms" path="res://scripts/c_takoyaki_minigame.gd" id="1_ylo3f"]
+[ext_resource type="FontFile" uid="uid://b3yafsh2p5vx" path="res://resources/others/f_rubik_medium.ttf" id="2_0johp"]
 [ext_resource type="PackedScene" uid="uid://kgibem6bdvjt" path="res://scenes/sc_takoyaki.tscn" id="2_akphf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_akphf"]
+font = ExtResource("2_0johp")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_g1o1e"]
+font = ExtResource("2_0johp")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_0johp"]
+font = ExtResource("2_0johp")
+font_size = 256
+font_color = Color(0.99999994, 0.8662029, 0.3175089, 1)
+outline_size = 64
+outline_color = Color(0, 0, 0, 1)
 
 [node name="TakoyakiMinigame" type="Control" unique_id=963075981]
 layout_mode = 3
@@ -12,65 +28,126 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ylo3f")
 
-[node name="Takoyaki" parent="." unique_id=39303931 instance=ExtResource("2_akphf")]
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=434785434]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.28398654, 0.14900944, 0.20534244, 1)
+
+[node name="Takoyakis" type="Control" parent="." unique_id=1367383425]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Takoyaki" parent="Takoyakis" unique_id=39303931 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 768.0
 offset_top = 284.0
 offset_right = 768.0
 offset_bottom = 284.0
 
-[node name="Takoyaki2" parent="." unique_id=604678455 instance=ExtResource("2_akphf")]
+[node name="Takoyaki2" parent="Takoyakis" unique_id=604678455 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 960.0
 offset_top = 284.0
 offset_right = 960.0
 offset_bottom = 284.0
 
-[node name="Takoyaki3" parent="." unique_id=1720035191 instance=ExtResource("2_akphf")]
+[node name="Takoyaki3" parent="Takoyakis" unique_id=1720035191 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 1152.0
 offset_top = 284.0
 offset_right = 1152.0
 offset_bottom = 284.0
 
-[node name="Takoyaki4" parent="." unique_id=652662084 instance=ExtResource("2_akphf")]
+[node name="Takoyaki4" parent="Takoyakis" unique_id=652662084 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 768.0
 offset_top = 540.0
 offset_right = 768.0
 offset_bottom = 540.0
 
-[node name="Takoyaki5" parent="." unique_id=1535881233 instance=ExtResource("2_akphf")]
+[node name="Takoyaki5" parent="Takoyakis" unique_id=1535881233 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 960.0
 offset_top = 540.0
 offset_right = 960.0
 offset_bottom = 540.0
 
-[node name="Takoyaki6" parent="." unique_id=310426709 instance=ExtResource("2_akphf")]
+[node name="Takoyaki6" parent="Takoyakis" unique_id=310426709 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 1152.0
 offset_top = 540.0
 offset_right = 1152.0
 offset_bottom = 540.0
 
-[node name="Takoyaki7" parent="." unique_id=828231952 instance=ExtResource("2_akphf")]
+[node name="Takoyaki7" parent="Takoyakis" unique_id=828231952 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 768.0
 offset_top = 796.0
 offset_right = 768.0
 offset_bottom = 796.0
 
-[node name="Takoyaki8" parent="." unique_id=1493585703 instance=ExtResource("2_akphf")]
+[node name="Takoyaki8" parent="Takoyakis" unique_id=1493585703 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 960.0
 offset_top = 796.0
 offset_right = 960.0
 offset_bottom = 796.0
 
-[node name="Takoyaki9" parent="." unique_id=596336292 instance=ExtResource("2_akphf")]
+[node name="Takoyaki9" parent="Takoyakis" unique_id=596336292 instance=ExtResource("2_akphf")]
 layout_mode = 0
 offset_left = 1152.0
 offset_top = 796.0
 offset_right = 1152.0
 offset_bottom = 796.0
+
+[node name="TimerLabel" type="Label" parent="." unique_id=466583708]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 16.0
+offset_right = 52.0
+offset_bottom = 92.0
+grow_horizontal = 2
+text = "0.0"
+label_settings = SubResource("LabelSettings_akphf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=386082810]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 269.0
+offset_bottom = 92.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_g1o1e")
+
+[node name="FinishedLabel" type="Label" parent="." unique_id=1560633574]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.5
+offset_top = -76.0
+offset_right = 294.5
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "FINISHED"
+label_settings = SubResource("LabelSettings_0johp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SurviveTimer" type="Timer" parent="." unique_id=125018223]
+one_shot = true
+
+[connection signal="timeout" from="SurviveTimer" to="." method="_on_survive_timer_timeout"]

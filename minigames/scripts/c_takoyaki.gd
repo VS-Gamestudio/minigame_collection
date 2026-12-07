@@ -1,6 +1,6 @@
 extends Control
 
-const PHASE_TIME_MAX: float = 8.0
+const PHASE_TIME_MAX: float = 7.0
 const PHASE_TIME_MIN: float = 3.0
 
 var takoyakiState: Dictionary = {
@@ -15,6 +15,9 @@ var rng = RandomNumberGenerator.new()
 var side1State: int = 0
 var side2State: int = 0
 var currentSide: int = 1
+var active: bool = true
+
+signal scored(points: int)
 
 func _ready() -> void:
 	reset()
@@ -55,25 +58,31 @@ func reset():
 	
 	$SteamParticles.emitting = false
 
+func stopEverything():
+	$Side1Timer.stop()
+	$Side2Timer.stop()
+	active = false
+
 func _on_click_button_pressed() -> void:
-	if currentSide == 1:
-		currentSide = 2
-		$Side2Timer.paused = true
-		$Side1Timer.paused = false
-		setSprite(side2State, currentSide)
-		if takoyakiState[side1State] == "COOKED":
-			$SteamParticles.emitting = true
+	if active:
+		if currentSide == 1:
+			currentSide = 2
+			$Side2Timer.paused = true
+			$Side1Timer.paused = false
+			setSprite(side2State, currentSide)
+			if takoyakiState[side1State] == "COOKED":
+				$SteamParticles.emitting = true
+			else:
+				$SteamParticles.emitting = false
 		else:
-			$SteamParticles.emitting = false
-	else:
-		currentSide = 1
-		$Side1Timer.paused = true
-		$Side2Timer.paused = false
-		setSprite(side1State, currentSide)
-		if takoyakiState[side2State] == "COOKED":
-			$SteamParticles.emitting = true
-		else:
-			$SteamParticles.emitting = false
+			currentSide = 1
+			$Side1Timer.paused = true
+			$Side2Timer.paused = false
+			setSprite(side1State, currentSide)
+			if takoyakiState[side2State] == "COOKED":
+				$SteamParticles.emitting = true
+			else:
+				$SteamParticles.emitting = false
 
 func _on_side_1_timer_timeout() -> void:
 	side1State = side1State + 1
@@ -90,20 +99,23 @@ func _on_side_2_timer_timeout() -> void:
 		$Side2Timer.start()
 
 func _on_finish_button_pressed() -> void:
-	$Sprite2D.hide()
-	$FinishButton.visible = false
-	$SteamParticles.emitting = false
-	$PointsLabel.visible = true
-	
-	if takoyakiState[side1State] == "COOKED" and takoyakiState[side2State] == "COOKED":
-		$PointsLabel.text = "+100 points"
-	elif takoyakiState[side1State] == "BURNED" or takoyakiState[side2State] == "BURNED":
-		$PointsLabel.text = "0 points"
-	else:
-		$PointsLabel.text = "+10 points"
-	
-	await get_tree().create_timer(2.0).timeout
-	reset()
-	$PointsLabel.visible = false
-	$Sprite2D.show()
-	$FinishButton.visible = true
+	if active:
+		$Sprite2D.hide()
+		$FinishButton.visible = false
+		$SteamParticles.emitting = false
+		$PointsLabel.visible = true
+		
+		if takoyakiState[side1State] == "COOKED" and takoyakiState[side2State] == "COOKED":
+			$PointsLabel.text = "+100 points"
+			emit_signal("scored", 100)
+		elif takoyakiState[side1State] == "BURNED" or takoyakiState[side2State] == "BURNED":
+			$PointsLabel.text = "0 points"
+		else:
+			$PointsLabel.text = "+10 points"
+			emit_signal("scored", 10)
+		
+		await get_tree().create_timer(2.0).timeout
+		reset()
+		$PointsLabel.visible = false
+		$Sprite2D.show()
+		$FinishButton.visible = true
